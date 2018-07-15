@@ -17,8 +17,10 @@ The primary goal of our shared development workflow is to maintain a stable, hig
 
 ### Pull-request Flow
 
-All changes to master should be performed via [pull request flow](https://guides.github.com/introduction/flow/), with a PR serving as a core point of development, discussion, testing and review. A pull request should land as an "atomic" unit of work, representing a single set of related changes. We close pull requests via [squash or rebase](https://help.github.com/articles/about-pull-request-merges/), so that master contains a tidy, linear history.
+All changes to master should be performed via [pull request flow](https://guides.github.com/introduction/flow/), with a PR serving as a core point of development, discussion, testing and review. We close pull requests via [squash or rebase](https://help.github.com/articles/about-pull-request-merges/), so that master contains a tidy, linear project history.
+
+A pull request should land as an "atomic" unit of work, representing a single set of related changes. A larger feature may span multiple pull requests, however each pull request should stand alone.
 
 ### Automated Testing
 
-We maintain an automated test suite executed via [buildkite](https://buildkite.com/uw-ipd/tmol). The test suite *must* always be passing for `master`, and is available for *any* open pull request.
+We maintain an automated test suite executed via [buildkite](https://buildkite.com/uw-ipd/tmol). The test suite *must* always be passing for `master`, and is available for *any* open branch via pull request.
