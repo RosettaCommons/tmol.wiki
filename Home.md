@@ -19,8 +19,16 @@ The primary goal of our shared development workflow is to maintain a stable, hig
 
 All changes to master should be performed via [pull request flow](https://guides.github.com/introduction/flow/), with a PR serving as a core point of development, discussion, testing and review. We close pull requests via [squash or rebase](https://help.github.com/articles/about-pull-request-merges/), so that master contains a tidy, linear project history.
 
-A pull request should land as an "atomic" unit of work, representing a single set of related changes. A larger feature may span multiple pull requests, however each pull request should stand alone.
+A pull request should land as an "atomic" unit of work, representing a single set of related changes. A larger feature may span multiple pull requests, however each pull request should stand alone. If a request appears to be growing "too large" to review, utilize a [stacked pull](https://graysonkoonce.com/stacked-pull-requests-keeping-github-diffs-small/) to partition the work.
 
 ### Automated Testing
 
 We maintain an automated test suite executed via [buildkite](https://buildkite.com/uw-ipd/tmol). The test suite *must* always be passing for `master`, and is available for *any* open branch via pull request.
+
+### Code Review
+
+Review resources:
+
+* [Code reviews are worth their weight in gold.](https://chromatichq.com/blog/code-reviews-are-worth-their-weight-gold)
+* [How about code review?](https://slack.engineering/how-about-code-reviews-2695fb10d034)
+* [On empathy & pull requests.](https://slack.engineering/on-empathy-pull-requests-979e4257d158/)
