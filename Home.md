@@ -8,3 +8,17 @@ A development and test environment can be bootstrapped via the [dev_setup](https
 initializes a conda environment named `tmol`. It is _recommended_ that you
 use [`direnv`](https://direnv.net) to ensure that the `tmol` environment
 is activated.
+
+## Development Workflow
+
+*Before diving in below, remember that this workflow is only mandatory for `master`. Development branches can, and should, be organized with your [personal best practices](http://sethrobertson.github.io/GitBestPractices/).*
+
+The primary goal of our shared development workflow is to maintain a stable, high quality `master` branch. To aid in this, potentially Sisyphean, task we utilize a set of simple, inviolable, core principles:
+
+### Pull-request Flow
+
+All changes to master should be performed via [pull request flow](https://guides.github.com/introduction/flow/), with a PR serving as a core point of development, discussion, testing and review. A pull request should land as an "atomic" unit of work, representing a single set of related changes. We close pull requests via [squash or rebase](https://help.github.com/articles/about-pull-request-merges/), so that master contains a tidy, linear history.
+
+### Automated Testing
+
+We maintain an automated test suite executed via [buildkite](https://buildkite.com/uw-ipd/tmol). The test suite *must* always be passing for `master`, and is available for *any* open pull request.
