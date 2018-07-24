@@ -32,3 +32,4 @@ Review resources:
 * [Code reviews are worth their weight in gold.](https://chromatichq.com/blog/code-reviews-are-worth-their-weight-gold)
 * [How about code review?](https://slack.engineering/how-about-code-reviews-2695fb10d034)
 * [On empathy & pull requests.](https://slack.engineering/on-empathy-pull-requests-979e4257d158/)
+* [[My] code sucks...](https://jml.io/pages/your-code-sucks-and-i-hate-you.html)
