@@ -52,7 +52,7 @@ Given a model that returns an RosettaFold2-style dictionary, a `PoseStack` can b
 
 `tmol` will build hydrogens for you if you do not have their coordinates. It will place hydroxyl and sulfhydryl hydrogens with a dihedral angle of 180 -- almost certainly not the optimal location for these atoms -- and it will always choose the NE2-protonated histidine tautomer. The hydrogen-placement step is differentiable, so if you include the `tmol` energy in your ML model's loss and you only provide heavy-atom coordinates, then the energetic contribution of the automatically-built hydrogen atoms will feed into the positional derivatives of the heavy-atoms that define their geometries.
 
-### A note on cropping
+### A Note on Cropping
 
 `tmol` includes explicit representations of termini atoms, using different residue types for amino acids (and eventually other polymer subunits) that are in the middle of a peptide chain than at the ends. Also, `tmol` will define chemical bonds between sequential residues that are part of the same chain. In several modeling tasks, the first and last residues of a chain may be absent or sequential residues will not actually have chemical bonds between them. For example, in modeling a protein/protein interface, it might be most computationally efficient to only represent a small number of residues on either side of the interface. The first residue might not be the N terminus, and residues _i_ and _i+1_ might be separated by many cropped-out residues between them; in such cases, adding the formal positive charge on the first residue's amino group might create unrealistic electrostatic interactions, and declaring a chemical bond between _i_ and _i+1_ might put large forces on these residues to try and correct the "bad" covalent geometry. `tmol`'s PoseStack construction process allows control over which residues are treated like regular polymeric positions and which are "exceptions to the rule" through the variable `res_not_connected`. More on this variable below.
 
@@ -68,7 +68,36 @@ The canonical form dictionary must contain:
 2. "res_types": a tensor of `torch.int32` of size [n_poses x max_n_residues], specifying the integer representation of each residue's three-letter code in line with the ordering specified by the `CanonicalOrdering` object, where masked-out residues are indicated by a sentinel value of -1, and
 3. "coords": a tensor of `torch.int32` of size [n_poses x max_n_residues x max_n_atoms_per_residue x 3], where the position in the third dimension is used to indicate which atom is being described, and where atoms that are not being given to `tmol` should have their coordinates given as `numpy.NaN`
 
+In addition, the canonical form may also contain:
+
+4. "disulfides": a tensor of `torch.int64` of size [n_dslf x 3] which lists disulfides as tuples of (pose_index, res1_index, res2_index). In many modeling problems, the indices of disulfide-bonded residues is known up front and can be given to `tmol` to avoid the step of detecting disulfide bonds based on distance. There are two reasons to skip this step: 1) it is possible that a model might not place two disulfide-bonded residues close enough together for `tmol` to declare them to be disulfide-bonded, and thus `tmol` will be of no help in pushing these residues closer together and 2) this step takes place on the CPU.
+5. "find_additional_disulfides": a boolean that controls whether or not the disulfide-detection step should be performed
+6. "res_not_connected": a tensor `torch.bool` of size [n_poses x max_n_residues x 2]. This tensor is used to indicate that a given (polymeric) residue is not connected to its previous (position 0) or next (position 1) residue; for termini residues, a value of `True` will cause the residue to not be built with its down (position 0) or up (position 1) termini-variant types. The purpose is to allow the user to include a subset of the residues in a protein where a series of "gap" residues can be omitted between _i_ and _i+1_ without those two residues being treated as if they are chemically bonded. This will keep the Ramachandran term from scoring nonsense dihdral angles and will keep the cart-bonded term from scoring nonsense bond lengths and angles.
+7. "return_chain_ind": a boolean that when `True` alters the return type of this function so that it will be a tuple with the first element being the `PoseStack` and the second element being a tensor of `torch.int32` for the re-indexed residues of the `PoseStack`. There are two things that should be noted. 1. `PoseStack` does not keep track of a chain identifier; chain is essentially an emergent property of the chemical bonds. However, `PoseStack` can be used to represent disconnected segments of a single chain, in which case, it seems that chain identifier cannot be perfectly recovered from the set of chemical bonds. At the moment, if you wish to keep track of the chain identifier for a particular residue, that must be stored separately from the `PoseStack`. 2. Keeping track of chain identifier is made more challenging by the fact that `PoseStack` construction will excise out any residues with a residue type of `-1` (i.e. gap residues), and all residues appearing after those gap residues are given "new indices" (that is, they will appear earlier in the list of non-gap residues). For convenience, this function returns the chain_id after the gap residues have been removed.
+8. "return_atom_mapping": a boolean that when `True` alters the return type of this function to that it will be a tuple with the first element being the `PoseStack` and the last two elements being tensors `t1` and `t2` that describe the mapping for atoms in the canonical-form tensor  to their PoseStack index; this could be used to update the coordinates in a PoseStack without rebuilding it (as long as the chemical identity is meant to be unchanged) or to perhaps remap derivatives to or from pose stack ordering. If requested, the atom mapping will be the last two arguments returned by this function, as two tensors:
+    ```
+            ps, t1, t2 = pose_stack_from_canonical_form(
+                ...,
+                return_atom_mapping=True
+            )
+            can_ord_coords[
+                t1[:, 0], t1[:, 1], t1[:, 2]
+            ] = ps.coords[
+                t2[:, 0], t2[:, 1]
+            ]
+    ```
+   where t1 is a tensor nats x 3 where
+   - position [i, 0] is the pose index
+   - position [i, 1] is the residue index, and
+   - position [i, 2] is the canonical-ordering atom index
+
+   and t2 is a tensor nats x 2 where
+   - position [i, 0] is the pose index, and
+   - position [i, 1] is the pose-ordered atom index
+
 ### A Note on Atom Names and Residue Type Resolution
+
+
 
 Note that `tmol.pose_stack_from_rosettafold2` has to strip out the "H" atom from the N-terminal residue as that atom truly ought to be named "1H."
 
