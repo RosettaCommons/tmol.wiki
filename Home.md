@@ -48,9 +48,9 @@ Given a model that returns an RosettaFold2-style dictionary, a `PoseStack` can b
 
 ### A Note on Hydrogen Atoms
 
-`tmol`, and Rosetta before it, creates an all-atom representation of a molecular system. For this reason, there are several differences between `tmol`'s representation of several residue types and the representation's for most of the popular ML models (such as AlphaFold/RosettaFold/OpenFold/ESMFold). In particular, `tmol` models hydrogens explicitly and is thus aware of chemical differences that other representations gloss over. For example, cysteine can either form or not form a disulfide bond with another cysteine. In other ML models, there is no representational difference between cysteine in these two states; in tmol, the disulfide-bonded cysteine has an extra inter-residue connection between the SG sulfur and the other cysteine, and the non-disulfide-bonded cysteine has a sulfhydryl hydrogen in its place. Thus `tmol` represents these two states with two different residue types. In another case, `tmol` differentiates between the two tautomers of histidine; one tautomer protonates the NE2 nitrogen in the imidazole ring, the other tautomer ("HIS_D") protonates the ND1 nitrogen. 
+`tmol`, and Rosetta before it, creates an all-atom representation of a molecular system. For this reason, there are several differences between `tmol`'s representation of several residue types and the representations for most of the popular ML models (such as AlphaFold/RosettaFold/OpenFold/ESMFold). In particular, `tmol` models hydrogens explicitly and is thus aware of chemical differences that other representations gloss over. For example, cysteine can either form or not form a disulfide bond with another cysteine. In other ML models, there is no representational difference between cysteine in these two states; in tmol, the disulfide-bonded cysteine has an extra inter-residue connection between the SG sulfur and the other cysteine, and the non-disulfide-bonded cysteine has a sulfhydryl hydrogen in its place. Thus `tmol` represents these two states with two different residue types. In another case, `tmol` differentiates between the two tautomers of histidine; one tautomer protonates the NE2 nitrogen in the imidazole ring, the other tautomer ("HIS_D") protonates the ND1 nitrogen. 
 
-`tmol` will build hydrogens for you if you do not have their coordinates. It will place hydroxyl and sulfhydryl hydrogens with a dihedral angle of 180 -- almost certainly not the optimal location for these atoms -- and it will always choose the NE2-protonated histidine tautomer. The hydrogen-placement step is differentiable, so if you include the `tmol` energy in your ML model's loss and you only provide heavy-atom coordinates, then the energetic contribution of the automatically-built hydrogen atoms will feed into the positional derivatives of the heavy-atoms that define their geometries.
+`tmol` will build hydrogens for you if you do not have their coordinates. This calculation is deterministic. For aliphatic hydrogens and most polar hydrogens, it is trivially deterministic; for some polar hydrogens, however, there are degrees of freedom that go beyond heavy-atom coordinates. `tmol` places hydroxyl, phenolic, and sulfhydryl hydrogens with a dihedral angle of 180 -- almost certainly not the optimal location for these atoms -- and it will always choose the NE2-protonated histidine tautomer. The hydrogen-placement step is differentiable, so if you include the `tmol` energy in your ML model's loss and you only provide heavy-atom coordinates, then the energetic contribution of the automatically-built hydrogen atoms will feed into the positional derivatives of the heavy-atoms that define their geometries.
 
 ### A Note on Cropping
 
@@ -97,11 +97,23 @@ In addition, the canonical form may also contain:
 
 ### A Note on Atom Names and Residue Type Resolution
 
-
+(Describe tmol's residue-type-resolution logic)
 
 Note that `tmol.pose_stack_from_rosettafold2` has to strip out the "H" atom from the N-terminal residue as that atom truly ought to be named "1H."
 
 ## Scoring a `PoseStack`
+
+The steps of scoring a PoseStack are
+1. Creating a ScoreFunction
+2. Rendering a WholePoseScoringModule or a BlockPairScoringModule for the given PoseStack
+3. Using the rendered module's __call__ method
+
+```
+pose_stack = ...
+sfxn = tmol.beta2016_score_function()
+wpsm = sfxn.render_whole_pose_scoring_module(pose_stack)
+per_pose_weighted_energy = wpsm(pose_stack.coords)
+```
 
 ## Performing Cartesian Minimization on a `PoseStack`
 
