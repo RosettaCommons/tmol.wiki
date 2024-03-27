@@ -18,3 +18,6 @@ A pull request should land as an "atomic" unit of work, representing a single se
 
 ### Automated Testing
 We maintain an automated test suite executed via buildkite. The test suite must always be passing for master, and is available for any open branch via pull request. By default, the test suit will run on any PR
+
+
+# Integrating `tmol`
