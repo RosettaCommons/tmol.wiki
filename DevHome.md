@@ -16,5 +16,5 @@ All changes to master should be performed via pull request flow, with a PR servi
 
 A pull request should land as an "atomic" unit of work, representing a single set of related changes. A larger feature may span multiple pull requests, however each pull request should stand alone. If a request appears to be growing "too large" to review, utilize a stacked pull to partition the work.
 
-# Automated Testing
+### Automated Testing
 We maintain an automated test suite executed via buildkite. The test suite must always be passing for master, and is available for any open branch via pull request. By default, the test suit will run on any PR
