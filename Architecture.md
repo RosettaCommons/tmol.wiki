@@ -13,6 +13,7 @@ A `PoseStack` represents a set (a batch) of molecular systems. PoseStacks maybe 
 
 
 Each "Pose" in the stack can hold as many residues as desired
+
 [!Note] 
 `tmol` will be more efficient in computing scores for systems that are approximately the same size than for systems that have very different sizes) and these residues can be bonded together into one or more chains. 
 
