@@ -9,7 +9,7 @@ Scoring is computed on a block-single- and block-pair basis. Scores can be repor
 `tmol` uses Test-Driven Development. If you are writing `tmol` code, [you should start by writing test cases for your code](Testing#writing-tests).
 
 ### Committing
-tmol uses pre-commit hooks to ensure uniform code formatting. These pre-commit hooks run `clang-format` and `black`. If your code needed reformatting, the initial commit will fail, and clang/black will reformat your code. You can see these changes via `git diff`, and you can re-add the files to accept the new formatting before committing again.
+tmol uses pre-commit hooks to ensure uniform code formatting. These pre-commit hooks run `clang-format` and `black`. If your code needed reformatting, the initial commit will fail, and clang/black will reformat your code. You can see these changes via `git diff`, and you can `git add` the files to accept the new formatting before committing again.
 
 ### Submitting changes to master
 All changes to master should be performed via pull request flow, with a PR serving as a core point of development, discussion, testing and review. We close pull requests via squash or rebase, so that master contains a tidy, linear project history.
