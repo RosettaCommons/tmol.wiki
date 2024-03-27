@@ -1,5 +1,3 @@
-# Testing
-
 tmol uses the pytest framework.
 
 ## Running tests
