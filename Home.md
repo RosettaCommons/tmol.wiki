@@ -106,11 +106,11 @@ Note that `tmol.pose_stack_from_rosettafold2` has to strip out the "H" atom from
 The steps of scoring a PoseStack are
 1. Creating a ScoreFunction
 2. Rendering a WholePoseScoringModule or a BlockPairScoringModule for the given PoseStack
-3. Using the rendered module's __call__ method
+3. Using the rendered module's `__call__` method
 
 ```
 pose_stack = ...
-sfxn = tmol.beta2016_score_function()
+sfxn = tmol.beta2016_score_function(pose_stack.device)
 wpsm = sfxn.render_whole_pose_scoring_module(pose_stack)
 per_pose_weighted_energy = wpsm(pose_stack.coords)
 ```
