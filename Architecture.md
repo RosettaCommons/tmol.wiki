@@ -24,8 +24,6 @@ The coordinates of a `PoseStack` can be modified after construction; however, al
 
 
 ## ScoreFunction
-The ScoreFunction calculates the energy of a biomolecule using ScoreTerms that are based on physical and statistical terms.
-
-Score functions in Rosetta are weighted sums of energy terms, some of which represent physical forces like electrostatics and van der Waals' interactions, while others represent statistical terms like the probability of finding the torsion angles in
+The ScoreFunction calculates the energy of a biomolecule using a weighted sum of ScoreTerms. Many ScoreTerms are provided, some of which represent physical forces like electrostatics and van der Waals' interactions, while others represent statistical terms like the probability of finding the torsion angles in Ramachandran space. New score terms may also be added.
 
 -belongs in ScoreFunction- Scoring is computed on a block-single and block-pair basis. Scores can be reported either for entire structures or broken down on a per-block-pair basis. 
