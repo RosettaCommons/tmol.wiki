@@ -4,6 +4,15 @@
 
 Scoring is computed on a block-single- and block-pair basis. Scores can be reported either for entire structures or broken down on a per-block-pair basis. 
 
+# Using `tmol`
+
+## Standalone?
+
+## RosettaFold2
+
+## OpenFold
+
+
 ## Development Workflow
 
 `tmol` uses Test-Driven Development. If you are writing `tmol` code, [you should start by writing test cases for your code](Testing#writing-tests).
@@ -20,4 +29,5 @@ A pull request should land as an "atomic" unit of work, representing a single se
 We maintain an automated test suite executed via buildkite. The test suite must always be passing for master, and is available for any open branch via pull request. By default, the test suit will run on any PR
 
 
-# Integrating `tmol`
+
+
