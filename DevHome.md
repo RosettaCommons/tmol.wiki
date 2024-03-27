@@ -6,7 +6,7 @@ Scoring is computed on a block-single- and block-pair basis. Scores can be repor
 
 ## Development Workflow
 
-`tmol` uses Test-Driven Development. If you are writing `tmol` code, you should start by writing test cases for your code. [Testing](Testing)
+`tmol` uses Test-Driven Development. If you are writing `tmol` code, you should start by writing test cases for your code. [Testing](Testing#Writing Tests)
 
 # Committing
 tmol uses pre-commit hooks to ensure uniform code formatting. These pre-commit hooks run 'clang-format' and 'black'. If your code needed reformatting, the initial commit will fail, and clang/black will reformat your code. You can see these changes via git diff, and you can re-add the files to accept the new formatting before committing again.
