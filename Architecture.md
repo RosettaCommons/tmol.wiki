@@ -2,8 +2,8 @@
 
 The basic elements of TMol's architecture are:
 * The [PoseStack](#PoseStack) - This is a collection of structures (poses) that are the focus of the work that `tmol` will be performing. PoseStacks maybe be loaded in directly from PDBs, or may come in from other sources such as RosettaFold. 
-* The ScoreFunction - A function that will evaluate a PoseStack with one or more ScoreTerms.
-* The Minimizer - A gradient-descent algorithm that modifies degrees-of-freedom in a PoseStack to minimize the value of a ScoreFunction.
+* The [ScoreFunction](#ScoreFunction) - A function that will evaluate a PoseStack with one or more ScoreTerms.
+* The [Minimizer](#Minimizer) - A gradient-descent algorithm that modifies degrees-of-freedom in a PoseStack to minimize the value of a ScoreFunction.
 
 ## PoseStack
 A `PoseStack` represents a set (a batch) of molecular systems. Each "Pose" in the stack can hold as many residues as desired (with the warning that `tmol` will be more efficient in computing scores for systems that are approximately the same size than for systems that have very different sizes) and these residues can be bonded together into one or more chains. Users will create `PoseStack` objects in order to then compute energies.
