@@ -10,6 +10,17 @@ Scoring is computed on a block-single and block-pair basis. Scores can be report
 
 ## RosettaFold2
 
+To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda environment:
+
+```
+    # Activate your RF2 conda environment
+    conda install cuda -c nvidia
+    cd <your local tmol repository root directory>
+    pip install -e .  # -e flag allows you to make changes to your tmol installation without having to reinstall
+```
+>[!NOTE]
+>This has been tested on Ubuntu 20.04 - other platforms should work but are currently untested.
+
 ## OpenFold
 
 
