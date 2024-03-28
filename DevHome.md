@@ -38,6 +38,8 @@ Example usage from within RosettaFold2:
     # Evaluate the score function and print the result
     # print(scorer(pose_stack.coords))
 ```
+>[!WARNING]
+>You must call `torch.set_grad_enabled(True)` if you wish to use the `tmol` minimizer, as by default RF2 has grad disabled during inference. 
 
 >[!NOTE]
 >Hydrogens and OXT coordinates from the terminal residues in RosettaFold are not preserved across the RF2<->tmol interface.
