@@ -1,5 +1,10 @@
 # Using `tmol`
 
+To begin using `tmol` as a standalone, run:
+```
+./dev_setup
+```
+
 #### Create a PoseStack from a PDB file
 ```
 import tmol
