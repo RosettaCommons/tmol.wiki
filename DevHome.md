@@ -25,8 +25,22 @@ Example usage from within RosettaFold2:
 
 ```
     seq, xyz, chainlens = rosettafold2_model.infer(sequence)
+
+    # Create a PoseStack
     pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
+
+    # Create a ScoreFunction
+    sfxn = tmol.beta2016_score_function(pose_stack.device)
+
+    # Create the whole pose scorer
+    scorer = sfxn.render_whole_pose_scoring_module(pose_stack)
+
+    # Evaluate the score function and print the result
+    # print(scorer(pose_stack.coords))
 ```
+
+>[!NOTE]
+>Hydrogens and OXT coordinates from the terminal residues in RosettaFold are not preserved across the RF2<->tmol interface.
 
 ## OpenFold
 
