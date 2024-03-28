@@ -23,24 +23,23 @@ To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda envir
 
 Example usage from within RosettaFold2:
 
+#### Create a PoseStack
 ```
     seq, xyz, chainlens = rosettafold2_model.infer(sequence)
 
-    # Create a PoseStack
     pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
 ```
 
+#### Create a ScoreFunction and score a PoseStack
 ```
-    # Create a ScoreFunction
     sfxn = tmol.beta2016_score_function(pose_stack.device)
 
-    # Create the whole pose scorer
     scorer = sfxn.render_whole_pose_scoring_module(pose_stack)
 
-    # Evaluate the score function and print the result
     print(scorer(pose_stack.coords))
 ```
 
+#### Create a Minimizer and run it on a PoseStack with our ScoreFunction
 ```
     start_coords = pose_stack.coords.clone()
     pose_stack.coords[:] = start_coords
