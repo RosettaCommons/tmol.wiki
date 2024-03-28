@@ -8,10 +8,21 @@ Scoring is computed on a block-single and block-pair basis. Scores can be report
 
 ## Standalone
 
+#### Create a PoseStack from a PDB file
 ```
 import tmol
 pose_stack_from_pdb('1ubq.pdb')
 ```
+
+#### Create a ScoreFunction and score a PoseStack
+```
+    sfxn = tmol.beta2016_score_function(pose_stack.device)
+
+    scorer = sfxn.render_whole_pose_scoring_module(pose_stack)
+
+    print(scorer(pose_stack.coords))
+```
+
 
 ## RosettaFold2
 
@@ -35,14 +46,7 @@ Example usage from within RosettaFold2:
     pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
 ```
 
-#### Create a ScoreFunction and score a PoseStack
-```
-    sfxn = tmol.beta2016_score_function(pose_stack.device)
 
-    scorer = sfxn.render_whole_pose_scoring_module(pose_stack)
-
-    print(scorer(pose_stack.coords))
-```
 
 #### Create a Minimizer and run it on a PoseStack with our ScoreFunction
 ```
