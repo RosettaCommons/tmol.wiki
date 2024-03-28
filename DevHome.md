@@ -23,6 +23,28 @@ pose_stack_from_pdb('1ubq.pdb')
     print(scorer(pose_stack.coords))
 ```
 
+#### Create a Minimizer and run it on a PoseStack with our ScoreFunction
+```
+    start_coords = pose_stack.coords.clone()
+    pose_stack.coords[:] = start_coords
+
+    cart_sfxn_network = tmol.cart_sfxn_network(sfxn, pose_stack)
+    optimizer = tmol.lbfgs_armijo(cart_sfxn_network.parameters())
+
+    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
+
+
+    def closure():
+        optimizer.zero_grad()
+        E = cart_sfxn_network().sum()
+        E.backward()
+        return E
+
+    optimizer.step(closure)
+
+    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
+```
+
 
 ## RosettaFold2
 
@@ -48,27 +70,7 @@ Example usage from within RosettaFold2:
 
 
 
-#### Create a Minimizer and run it on a PoseStack with our ScoreFunction
-```
-    start_coords = pose_stack.coords.clone()
-    pose_stack.coords[:] = start_coords
 
-    cart_sfxn_network = tmol.cart_sfxn_network(sfxn, pose_stack)
-    optimizer = tmol.lbfgs_armijo(cart_sfxn_network.parameters())
-
-    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
-
-
-    def closure():
-        optimizer.zero_grad()
-        E = cart_sfxn_network().sum()
-        E.backward()
-        return E
-
-    optimizer.step(closure)
-
-    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
-```
 
 >[!WARNING]
 >You must call `torch.set_grad_enabled(True)` if you wish to use the `tmol` minimizer, as by default RF2 has grad disabled during inference. 
