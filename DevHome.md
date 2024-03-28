@@ -21,6 +21,13 @@ To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda envir
 >[!NOTE]
 >This has been tested on Ubuntu 20.04 - other platforms should work but are currently untested.
 
+Example usage from within RosettaFold2:
+
+```
+    seq, xyz, chainlens = rosettafold2_model.infer(sequence)
+    pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
+```
+
 ## OpenFold
 
 
