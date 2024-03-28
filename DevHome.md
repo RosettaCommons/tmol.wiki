@@ -37,6 +37,11 @@ pose_stack_from_pdb('1ubq.pdb')
     cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
 ```
 
+#### Save a PoseStack to a PDB
+```
+    tmol.write_pose_stack_pdb(pose_stack, 'output.pdb')
+```
+
 
 ## RosettaFold2
 
@@ -60,6 +65,10 @@ Example usage from within RosettaFold2:
     pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
 ```
 
+#### Load a PoseStack into RF2 coordinates
+```
+    xyz = tmol.pose_stack_to_rosettafold2(seq[0], xyz_prev[0].float(), torch.tensor([len(seq)]), pose_stack)
+```
 
 
 
