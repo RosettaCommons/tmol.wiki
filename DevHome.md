@@ -67,7 +67,7 @@ Example usage from within RosettaFold2:
 
 #### Load a PoseStack into RF2 coordinates
 ```
-    xyz = tmol.pose_stack_to_rosettafold2(seq[0], xyz_prev[0].float(), torch.tensor([len(seq)]), pose_stack)
+    xyz = tmol.pose_stack_to_rosettafold2( ... )
 ```
 
 
