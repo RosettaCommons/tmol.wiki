@@ -28,7 +28,9 @@ Example usage from within RosettaFold2:
 
     # Create a PoseStack
     pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
+```
 
+```
     # Create a ScoreFunction
     sfxn = tmol.beta2016_score_function(pose_stack.device)
 
@@ -36,8 +38,30 @@ Example usage from within RosettaFold2:
     scorer = sfxn.render_whole_pose_scoring_module(pose_stack)
 
     # Evaluate the score function and print the result
-    # print(scorer(pose_stack.coords))
+    print(scorer(pose_stack.coords))
 ```
+
+```
+    start_coords = pose_stack.coords.clone()
+    pose_stack.coords[:] = start_coords
+
+    cart_sfxn_network = tmol.cart_sfxn_network(sfxn, pose_stack)
+    optimizer = tmol.lbfgs_armijo(cart_sfxn_network.parameters())
+
+    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
+
+
+    def closure():
+        optimizer.zero_grad()
+        E = cart_sfxn_network().sum()
+        E.backward()
+        return E
+
+    optimizer.step(closure)
+
+    cart_sfxn_network.whole_pose_scoring_module(cart_sfxn_network.full_coords)
+```
+
 >[!WARNING]
 >You must call `torch.set_grad_enabled(True)` if you wish to use the `tmol` minimizer, as by default RF2 has grad disabled during inference. 
 
