@@ -63,7 +63,7 @@ To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda envir
 
 Example usage from within RosettaFold2:
 
-#### Create a PoseStack
+#### Create a PoseStack from RF2 coordinates
 ```
     seq, xyz, chainlens = rosettafold2_model.infer(sequence)
 
