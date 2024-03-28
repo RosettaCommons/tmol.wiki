@@ -6,7 +6,12 @@ Scoring is computed on a block-single and block-pair basis. Scores can be report
 
 # Using `tmol`
 
-## Standalone?
+## Standalone
+
+```
+import tmol
+pose_stack_from_pdb('1ubq.pdb')
+```
 
 ## RosettaFold2
 
