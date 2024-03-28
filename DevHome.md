@@ -6,8 +6,6 @@ Scoring is computed on a block-single and block-pair basis. Scores can be report
 
 # Using `tmol`
 
-## Standalone
-
 #### Create a PoseStack from a PDB file
 ```
 import tmol
