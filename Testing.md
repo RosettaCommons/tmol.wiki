@@ -2,6 +2,10 @@ tmol uses the `pytest` testing framework.
 
 ## Running tests
 
+```
+pytest -v --durations=25 --cov=./tmol --junitxml=testing.cpu.junit.xml
+```
+
 #### Running all tests
 
 #### Running a specific test
