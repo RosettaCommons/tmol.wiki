@@ -2,7 +2,7 @@
 
 `tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold).
 
-### Standalone
+## Standalone
 
 To setup `tmol`, run:
 ```
