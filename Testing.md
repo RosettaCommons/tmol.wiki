@@ -19,10 +19,10 @@ pytest tmol/tests/path/to/your_test_file.py -s -k test_name_substring
 
 ## Writing Tests
 
-Tests are contained in the tmol/tests/ subdirectory. Edit or create a file to add your tests.
+Tests are contained in the `tmol/tests/` subdirectory. Edit or create a file to add your tests.
 
 The actual tests are functions in these files that start with 'test_'. Pytest will consider any functions with this prefix as tests, including functions inside class definitions. 
 
-Pytest 'fixtures' can be used to supply input to your tests. For example, the 'ubq_res' fixture gives you access to the ubiquitin PDB, and the 'default_database' fixture gives you the tmol database.
+Pytest 'fixtures' can be used to supply input to your tests. For example, the included 'ubq_res' fixture gives you access to the ubiquitin PDB, and the 'default_database' fixture gives you the tmol database.
 
-## Benchmarking
+## Codecov
