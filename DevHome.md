@@ -18,7 +18,7 @@ conda activate tmol
 #### Create a PoseStack from a PDB file
 ```
 import tmol
-pose_stack_from_pdb('1ubq.pdb')
+tmol.pose_stack_from_pdb('1ubq.pdb')
 ```
 
 #### Create a ScoreFunction and score a PoseStack
