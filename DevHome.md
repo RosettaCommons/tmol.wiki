@@ -1,8 +1,18 @@
 # Using `tmol`
 
-To begin using `tmol` as a standalone, run:
+`tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold).
+
+#### Standalone
+
+To setup `tmol`, run:
 ```
 ./dev_setup
+```
+
+To start using `tmol`, enable the conda environment with:
+
+```
+conda activate tmol
 ```
 
 #### Create a PoseStack from a PDB file
