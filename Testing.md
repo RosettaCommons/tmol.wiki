@@ -1,11 +1,21 @@
-tmol uses the pytest framework.
+tmol uses the `pytest` testing framework.
 
 ## Running tests
 
-pytest tmol/tests/score/ref/test_ref_energy_term.py -s -k test_name_substring
+#### Running all tests
+
+#### Running a specific test
+
+```
+pytest tmol/tests/path/to/your_test_file.py -s -k test_name_substring
+```
 
 -s keeps pytest from capturing your stdout stream, so that you can see any debug print statements that you might have put in.
 -k runs tests within the file that contain the substring that follows. Use this if you want to only run a specific test
+
+#### Running the benchmark tests
+
+
 
 ## Writing Tests
 
