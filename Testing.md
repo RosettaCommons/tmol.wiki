@@ -2,11 +2,13 @@ tmol uses the `pytest` testing framework.
 
 ## Running tests
 
+
+
+#### Running all tests
+
 ```
 pytest -v --durations=25 --cov=./tmol --junitxml=testing.cpu.junit.xml
 ```
-
-#### Running all tests
 
 #### Running a specific test
 
@@ -18,6 +20,8 @@ pytest tmol/tests/path/to/your_test_file.py -s -k test_name_substring
 -k runs tests within the file that contain the substring that follows. Use this if you want to only run a specific test
 
 #### Running the benchmark tests
+
+
 
 
 
