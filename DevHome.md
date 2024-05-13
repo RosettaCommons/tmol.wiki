@@ -2,61 +2,7 @@
 
 `tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold).
 
-## Installation
-### Standalone
-
-To setup `tmol`, run:
-```
-./dev_setup
-```
-
-To start using `tmol`, enable the conda environment with:
-
-```
-conda activate tmol
-```
-
-### RosettaFold2
-
-To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda environment:
-
-```
-    # Activate your RF2 conda environment
-    conda install cuda -c nvidia
-    cd <your local tmol repository root directory>
-    pip install -e .
-```
->[!NOTE]
->This has been tested on Ubuntu 20.04 - other platforms should work but are currently untested.
-
-Example usage from within RosettaFold2:
-
-#### Create a PoseStack from RF2 coordinates
-```
-    seq, xyz, chainlens = rosettafold2_model.infer(sequence)
-
-    pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
-```
-
-#### Load a PoseStack into RF2 coordinates
-```
-    xyz = tmol.pose_stack_to_rosettafold2( ... )
-```
-
->[!NOTE]
->Hydrogens and OXT coordinates from the terminal residues in RosettaFold are not preserved across the RF2<->tmol interface.
-
-
-
->[!WARNING]
->You must call `torch.set_grad_enabled(True)` if you wish to use the `tmol` minimizer, as by default RF2 has grad disabled during inference. 
-
-
-### OpenFold
-
 ## Usage
-
-# Usage
 
 #### Create a PoseStack from a PDB file
 ```
@@ -99,6 +45,59 @@ tmol.pose_stack_from_pdb('1ubq.pdb')
 ```
     tmol.write_pose_stack_pdb(pose_stack, 'output.pdb')
 ```
+
+## Standalone
+
+To setup `tmol`, run:
+```
+./dev_setup
+```
+
+To start using `tmol`, enable the conda environment with:
+
+```
+conda activate tmol
+```
+
+## RosettaFold2
+
+To use `tmol` within RosettaFold2, first install `tmol` into the RF2 conda environment:
+
+```
+    # Activate your RF2 conda environment
+    conda install cuda -c nvidia
+    cd <your local tmol repository root directory>
+    pip install -e .
+```
+>[!NOTE]
+>This has been tested on Ubuntu 20.04 - other platforms should work but are currently untested.
+
+Example usage from within RosettaFold2:
+
+#### Create a PoseStack from RF2 coordinates
+```
+    seq, xyz, chainlens = rosettafold2_model.infer(sequence)
+
+    pose_stack = tmol.pose_stack_from_rosettafold2(seq[0], xyz[0], chainlens[0])
+```
+
+#### Load a PoseStack into RF2 coordinates
+```
+    xyz = tmol.pose_stack_to_rosettafold2( ... )
+```
+
+>[!NOTE]
+>Hydrogens and OXT coordinates from the terminal residues in RosettaFold are not preserved across the RF2<->tmol interface.
+
+
+
+>[!WARNING]
+>You must call `torch.set_grad_enabled(True)` if you wish to use the `tmol` minimizer, as by default RF2 has grad disabled during inference. 
+
+
+## OpenFold
+
+
 
 
 ## Development Workflow
