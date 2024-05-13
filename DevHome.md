@@ -1,8 +1,8 @@
 `tmol`, short for TensorMol, is a faithful reimplementation of the Rosetta molecular modeling energy function ("beta_nov2016_cart") in PyTorch with custom kernels written in C++ and CUDA. Given the coordinates of one or more proteins, `tmol` can compute both energies and derivatives. `tmol` can also perform gradient-based minimization on those structures. Thus, ML models that produce cartesian coordinates for proteins can include biophysical features in their loss during training or refine their output structures using Rosetta's experimentally validated energy function.
 
-`tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold).
-
 ## Usage
+
+`tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold). Follow the links to install on your platform of choice. 
 
 #### Create a PoseStack from a PDB file
 ```
