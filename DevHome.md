@@ -2,7 +2,9 @@
 
 ## Usage
 
-`tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold). Follow the links to install on your platform of choice. 
+`tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold). 
+
+Each platform has functions for constructing a [PoseStack](architecture.md#PoseStack), performing operations on that PoseStack, and retreiving the structure back from `tmol`.
 
 #### Create a PoseStack from a PDB file
 ```
@@ -97,8 +99,13 @@ Example usage from within RosettaFold2:
 
 ## OpenFold
 
+<instructions for setting up tmol with RF2>
 
-
+#### Create a PoseStack from an OpenFold dictionary
+```
+    output = openfold_model.infer(sequences)
+    pose_stack = tmol.pose_stack_from_openfold(output)
+```
 
 ## Development Workflow
 
