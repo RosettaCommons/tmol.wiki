@@ -71,7 +71,7 @@ In addition, the canonical form may also contain:
    - position [i, 0] is the pose index, and
    - position [i, 1] is the pose-ordered atom index
 
-### A Note on Atom Names and Residue Type Resolution
+#### A Note on Atom Names and Residue Type Resolution
 
 (Describe tmol's residue-type-resolution logic)
 
