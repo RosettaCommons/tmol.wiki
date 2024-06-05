@@ -1,12 +1,12 @@
 ## PoseStack
 
-A `PoseStack` represents a set (a batch) of molecular systems.
+A `PoseStack` represents a set (a batch) of molecular systems. This class is the focus of the work that `tmol` will perform.
 
 `PoseStacks` are generated from a [Canonical Form](CanonicalForm) via the function `tmol.pose_stack_from_canonical_form`. Most often users will instead use convenience functions for [loading in from PDBs](DevHome#create-a-posestack-from-a-pdb-file), [from RosettaFold](DevHome#create-a-posestack-from-rf2-coordinates), or [from OpenFold](DevHome#create-a-posestack-from-openfold-coordinates).
 
 Each pose in a PoseStack is composed of some number of [Blocks](Block) - substructures that are instances of pre-defined types defined in the database.
 
-The PoseStack tracks the types, coordinates, and the bonds that join a pose's blocks together. Each "Pose" in the stack can hold as many blocks as desired.
+The PoseStack tracks the block types, coordinates of atoms, and the bonds that join a pose's blocks together. Each "Pose" in the stack can hold as many blocks as desired.
 
 >[!NOTE] 
 >`tmol` will be more efficient in computing scores for systems that are approximately the same size than for systems that have very different sizes) and these blocks can be bonded together into one or more chains. 
