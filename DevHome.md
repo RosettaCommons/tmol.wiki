@@ -4,7 +4,7 @@
 
 `tmol` can be used as a [standalone](#Standalone), or as a library for [RosettaFold2](#RosettaFold2) or [OpenFold](#OpenFold). 
 
-Each platform has functions for constructing a [PoseStack](architecture#PoseStack), performing operations on that PoseStack, and retreiving the structure back from `tmol`.
+Each platform has functions for constructing a [PoseStack](PoseStack), performing operations on that PoseStack, and retreiving the structure back from `tmol`.
 
 #### Create a PoseStack from a PDB file
 ```
