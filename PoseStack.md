@@ -1,5 +1,8 @@
 ## PoseStack
-A `PoseStack` represents a set (a batch) of molecular systems. PoseStacks maybe be loaded in  from PDBs, or may come in from other sources such as RosettaFold.
+
+A `PoseStack` represents a set (a batch) of molecular systems.
+
+`PoseStacks` are generated from a [Canonical Form](CanonicalForm) via the function `tmol.pose_stack_from_canonical_form`. Most often users will instead use convenience functions for [loading in from PDBs](), [from RosettaFold](DevHome#create-a-posestack-from-rf2-coordinates), or [from OpenFold](DevHome#create-a-posestack-from-openfold-coordinates).
 
 Each pose in a PoseStack is composed of some number of [Blocks](Block) - substructures that are instances of pre-defined types defined in the database.
 
@@ -9,8 +12,16 @@ The PoseStack tracks the types, coordinates, and the bonds that join a pose's bl
 >`tmol` will be more efficient in computing scores for systems that are approximately the same size than for systems that have very different sizes) and these blocks can be bonded together into one or more chains. 
 
 
+### PackedBlockTypes
 
-`PoseStack` contains a class that holds the residue-type data for its residues. Most users will not interact directly with this class, but it is good to be aware that it is there. This class, `PackedBlockTypes`, is built from a collection of `RefinedResidueType` objects that are constructed either from `tmol`'s default set of residue types, described in a `.yaml` file, or that are created programmatically by enterprising developers. Most users will be content to interact with the `PackedBlockTypes` object returned by `tmol.default_packed_block_types()` if they want to think about this class at all. The `PackedBlockTypes` object will be used to cache energy-term-specific data that is needed during energy evaluation, and the creation of this data can be somewhat slow; thus, it is most efficient to share a single `PackedBlockTypes` object between multiple `PoseStacks`.
+The PoseStack includes a datastructure, `PackedBlockTypes` that serves to accumulate ("pack") all block type specific information into Tensors so that this data can be efficiently passed and made available to C++ kernels. 
+
+This class is built from the collection of [`RefinedResidueType`](Block#RefinedResidueType) objects used by the PoseStack. 
+
+It is also used by classes such as the EnergyTerm classes to accumulate any block-type specific data for that term into tensors. 
+
+The creation of the data stored in the PackedBlockType object can be somewhat slow; thus, it is most efficient to share a single `PackedBlockTypes` object between multiple `PoseStacks`.
+
 
 The coordinates of a `PoseStack` can be modified after construction; however, all other data members must be left unaltered. If you want to modify the residue type information for an existing PoseStack, you should construct a new `PoseStack` object instead.
 
