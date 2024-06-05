@@ -1,6 +1,17 @@
 The CanonicalForm is an abstraction of a set of protein structures. Whereas [PoseStack](PoseStack) is an optimized representation of the set of structures, CanonicalForm is intended to be flexible, with the ability to represent structure data from a variety of input sources, including PDBs, RosettaFold2, and OpenFold.
 
-A CanonicalForm is not a type, but rather a dictionary containing several required and several optional values.
+#### CanonicalOrdering
+
+Because `tmol` represents structures with a higher chemical granularity than most other ML packages, it has to resolve the chemical structure of the molecules coming in to it from other sources. Even the process of reading in a PDB file requires this chemical type resolution. The input to `tmol`'s `PoseStack` construction function is
+1. a `CanoncicalOrdering` object - This represents an mapping of residues to integers and also a mapping for each residue of the atom names to unique integers. 
+2. a `PackedBlockTypes` object - This is an object containing information about the block (residue) types for a PoseStack. The 'Packed' refers to the fact that this data has been packed into tensors so that it can be processed efficiently on the GPU. 
+3. a set of three or more tensors typically bundled together in a dictionary referred to as the "canonical form"
+
+
+
+#### CanonicalForm Composition
+
+CanonicalForm is not a type, but rather a dictionary containing several required and several optional values.
 
 The canonical form dictionary must contain:
 1. "chain_id": a tensor of `torch.int32` of size [n_poses x max_n_residues], specifying the chain identifier for each residue in each pose.
@@ -33,15 +44,3 @@ In addition, the canonical form may also contain:
    and t2 is a tensor nats x 2 where
    - position [i, 0] is the pose index, and
    - position [i, 1] is the pose-ordered atom index
-
-
-Because `tmol` represents structures with a higher chemical granularity than most other ML packages, it has to resolve the chemical structure of the molecules coming in to it from other sources. Even the process of reading in a PDB file requires this chemical type resolution. The input to `tmol`'s `PoseStack` construction function is
-1. a `CanoncicalOrdering` object - This represents an mapping of residues to integers and also a mapping for each residue of the atom names to unique integers. 
-2. a `PackedBlockTypes` object - This is an object containing information about the block (residue) types for a PoseStack. The 'Packed' refers to the fact that this data has been packed into tensors so that it can be processed efficiently on the GPU. 
-3. a set of three or more tensors typically bundled together in a dictionary referred to as the "canonical form"
-
-The canonical form dictionary must contain:
-1. "chain_id": a tensor of `torch.int32` of size [n_poses x max_n_residues], specifying the chain identifier for each residue in each pose.
-2. "res_types": a tensor of `torch.int32` of size [n_poses x max_n_residues], specifying the integer representation of each residue's three-letter code in line with the ordering specified by the `CanonicalOrdering` object, where masked-out residues are indicated by a sentinel value of -1, and
-3. "coords": a tensor of `torch.int32` of size [n_poses x max_n_residues x max_n_atoms_per_residue x 3], where the position in the third dimension is used to indicate which atom is being described, and where atoms that are not being given to `tmol` should have their coordinates given as `numpy.NaN`
-
