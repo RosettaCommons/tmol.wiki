@@ -18,7 +18,7 @@ The PoseStack includes a datastructure, `PackedBlockTypes` that serves to accumu
 
 This class is built from the collection of [`RefinedResidueType`](Block#RefinedResidueType) objects used by the PoseStack. 
 
-It is also used by classes such as the EnergyTerm classes to accumulate any block-type specific data for that term into tensors. 
+Other classes such as the [EnergyTerms](EnergyTerm) may accumulate any block-type specific data for that term into tensors and cache those tensors inside the PackedBlockTypes object. 
 
 The creation of the data stored in the PackedBlockType object can be somewhat slow; thus, it is most efficient to share a single `PackedBlockTypes` object between multiple `PoseStacks`.
 
