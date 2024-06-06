@@ -2,12 +2,14 @@ The CanonicalForm is an abstraction of a set of protein structures. Whereas [Pos
 
 #### CanonicalOrdering
 
+A CanonicalForm is associated with a [PackedBlockTypes](PoseStack#PackedBlockTypes) object and a CanonicalOrdering object.
+
+A CanonicalOrdering describes the set of atoms that each block type contains and the order in which those atoms should appear in the coords tensor.
+
 Because `tmol` represents structures with a higher chemical granularity than most other ML packages, it has to resolve the chemical structure of the molecules coming in to it from other sources. Even the process of reading in a PDB file requires this chemical type resolution. The input to `tmol`'s `PoseStack` construction function is
 1. a `CanoncicalOrdering` object - This represents an mapping of residues to integers and also a mapping for each residue of the atom names to unique integers. 
 2. a `PackedBlockTypes` object - This is an object containing information about the block (residue) types for a PoseStack. The 'Packed' refers to the fact that this data has been packed into tensors so that it can be processed efficiently on the GPU. 
 3. a set of three or more tensors typically bundled together in a dictionary referred to as the "canonical form"
-
-
 
 #### CanonicalForm Composition
 
