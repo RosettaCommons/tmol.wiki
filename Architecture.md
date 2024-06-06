@@ -1,5 +1,9 @@
 ## Overview
 
+The central focus of the work that `tmol` does is the [PoseStack](PoseStack) - a batch of structures. At its heart, `tmol` is a library for creating, evaluating, manipulating, and exporting PoseStacks.
+
+
+
 The basic concepts of TMol's architecture are:
 * The [PoseStack](PoseStack) - This is a collection of Poses (structures) that are the focus of the work that `tmol` will be performing. 
 * The [ScoreFunction](ScoreFunction) - A function that will evaluate a PoseStack with one or more ScoreTerms.
