@@ -1,6 +1,6 @@
 The ScoreFunction calculates the energies of a [PoseStack](PoseStack) using a weighted sum of [EnergyTerms](EnergyTerm). Many EnergyTerms are provided, some of which represent physical forces like electrostatics and van der Waals' interactions, while others represent statistical terms like the probability of finding the torsion angles in Ramachandran space. New score terms may also be added.
 
-When a ScoreFunction evaluates a PoseStack, each EnergyTerm breaks down the work on a per-block or per-block-pair basis, depending on if the EnergyTerm is a 1-body or 2-body term. This per-block and per-block-pair work is all dispatched simultaneously, letting the GPU handle the scheduling of the individual block-based calculations. 
+ScoreFunctions are evaluated in a [block](Block)-centric manner. Each EnergyTerm breaks down the work on a per-block or per-block-pair basis, depending on if the EnergyTerm is a 1-body or 2-body term. This per-block and per-block-pair work is all dispatched simultaneously, letting the GPU handle the scheduling of the individual block-based calculations. 
 
 ##### Whole-Pose vs Block-Pair scoring
 
