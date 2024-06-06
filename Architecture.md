@@ -5,6 +5,14 @@ The basic concepts of TMol's architecture are:
 * The [ScoreFunction](ScoreFunction) - A function that will evaluate a PoseStack with one or more ScoreTerms.
 * The [Minimizer](Minimizer) - A gradient-descent algorithm that modifies degrees-of-freedom of a PoseStack to minimize the value of a ScoreFunction.
 
+## Database
+
+The `tmol` database defines chemical block types, patches, and score term data. 
+
+`tmol` comes bundled with a default database that includes the base amino acids and cterm and nterm variant patches.
+
+#### Extending the Database
+
 ## Python, C++, and CUDA
 
 `tmol` is primarily written in Python, with C++/CUDA being used to write optimized low level code for specific operations (most [EnergyTerms](EnergyTerm), for example). C++ functions are exported to Python by `pybind`.
