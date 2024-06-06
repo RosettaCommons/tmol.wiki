@@ -6,4 +6,4 @@ Two varieties of ScoreFunction are provided: whole-pose and block-pair scoring. 
 
 ##### Derivatives
 
-Derivatives in `tmol` are calculated either automatically by `torch` for pure-torch score terms, or by a separate backward pass function for C++ score terms. 
+ScoreFunctions are differentiable - TODO
