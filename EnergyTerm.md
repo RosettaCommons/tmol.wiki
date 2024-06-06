@@ -18,3 +18,7 @@ C++ functions are exported to Python by `pybind`. The arguments for the exported
 
 >[!WARNING]
 >It is critical that the order, dimensionality and type of the tensor arguments match in both the calling Python code and the C++ function which consumes them. Any mistakes here may cause very hard to read errors. 
+
+##### Derivatives
+
+Derivatives for the EnergyTerms are calculated either automatically by `torch` for pure-torch score terms, or by a separate backward pass function for C++ score terms. 
