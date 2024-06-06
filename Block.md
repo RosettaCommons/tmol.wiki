@@ -5,6 +5,16 @@ block is connected (or not connected) to other blocks.
 
 ## RefinedResidueType
 
+### PackedBlockTypes
+
+`PackedBlockTypes` serves to accumulate ("pack") all block type specific information into Tensors so that this data can be efficiently passed and made available to the GPU.
+
+This class is built from the collection of [`RefinedResidueType`](Block#RefinedResidueType) objects used by a PoseStack. 
+
+Other classes such as the [EnergyTerms](EnergyTerm) may accumulate any block-type specific data for that term into tensors and cache those tensors inside the PackedBlockTypes object. 
+
+The creation of the data stored in the PackedBlockType object can be somewhat slow; thus, it is most efficient to share a single `PackedBlockTypes` object between multiple `PoseStacks`.
+
 ## Loading from Database
 
 ## Patches and Variants
