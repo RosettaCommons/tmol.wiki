@@ -8,7 +8,7 @@ The chemical type resolution step for creating a PoseStack requires 3 objects:
 2. A [`PackedBlockTypes`](PoseStack#PackedblockTypes) object - This is an object containing information about the block (residue) types for a PoseStack. 
 3. A set of three or more tensors typically bundled together in a dictionary referred to as the "canonical form".
 
-#### CanonicalForm Composition
+#### CanonicalForm Dictionary
 
 CanonicalForm is not a type, but rather a dictionary containing several required and several optional values.
 
