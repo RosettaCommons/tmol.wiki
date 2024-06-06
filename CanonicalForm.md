@@ -1,4 +1,4 @@
-The CanonicalForm is an abstraction of a set of protein structures. Whereas [PoseStack](PoseStack) is an optimized representation of the set of structures, CanonicalForm is intended to be flexible, with the ability to represent structure data from a variety of input sources, including PDBs, RosettaFold2, and OpenFold.
+The CanonicalForm is a generalized data format for representing sets of molecular structures. Whereas [PoseStack](PoseStack) is an optimized representation of the set of structures, CanonicalForm is intended to be flexible, with the ability to represent structure data from a variety of input sources, including PDBs, RosettaFold2, and OpenFold.
 
 #### CanonicalOrdering
 
