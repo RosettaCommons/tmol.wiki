@@ -12,7 +12,7 @@ Each pose in a PoseStack is composed of some number of [Blocks](Block) - substru
 The PoseStack includes the following data members:
 
 * A [`PackedBlockTypes`](Block#packedblocktypes) object, used for storing any data on block types that the GPU may need in a compact form.
-* The type of each block in the PoseStack.
+* A tensor that gives the type of each block in the PoseStack.
 * An atom coordinates tensor that contains the coordinates for all blocks in a compact (gap-less) format. 
 * Block offsets into the coordinate tensor that tell you where to find the beginning of the atoms for a specific block.
 * A tensor describing connections between blocks.
