@@ -9,23 +9,14 @@ Each pose in a PoseStack is composed of some number of [Blocks](Block) - substru
 >[!NOTE] 
 >`tmol` will be more efficient in computing scores for systems that are approximately the same size than for systems that have very different sizes) and these blocks can be bonded together into one or more chains. 
 
-The PoseStack tracks the block types, coordinates of atoms, and the bonds that join a pose's blocks together. 
+The PoseStack includes the following data members:
 
-
-
-
-### PackedBlockTypes
-
-The PoseStack includes a datastructure, `PackedBlockTypes` that serves to accumulate ("pack") all block type specific information into Tensors so that this data can be efficiently passed and made available to C++ kernels. 
-
-This class is built from the collection of [`RefinedResidueType`](Block#RefinedResidueType) objects used by the PoseStack. 
-
-Other classes such as the [EnergyTerms](EnergyTerm) may accumulate any block-type specific data for that term into tensors and cache those tensors inside the PackedBlockTypes object. 
-
-The creation of the data stored in the PackedBlockType object can be somewhat slow; thus, it is most efficient to share a single `PackedBlockTypes` object between multiple `PoseStacks`.
-
-
-The coordinates of a `PoseStack` can be modified after construction; however, all other data members must be left unaltered. If you want to modify the residue type information for an existing PoseStack, you should construct a new `PoseStack` object instead.
+* A [`PackedBlockTypes`](Block#packedblocktypes) object, used for storing any data on block types that the GPU may need in a compact form.
+* The type of each block in the PoseStack.
+* An atom coordinates tensor that contains the coordinates for all blocks in a compact (gap-less) format. 
+* Block offsets into the coordinate tensor that tell you where to find the beginning of the atoms for a specific block.
+* A tensor describing connections between blocks.
+* A tensor describing how many chemical bonds separate a pair of blocks, used for efficiently determining bond separation for interatomic energy calculations.
 
 ### A Note on Hydrogen Atoms
 
