@@ -2,7 +2,7 @@
 
 A `PoseStack` represents a set (a batch) of molecular systems. This class is the focus of the work that `tmol` will perform.
 
-`PoseStacks` are generated from a [Canonical Form](CanonicalForm) via the function `tmol.pose_stack_from_canonical_form`. Most often users will instead use convenience functions for [loading in from PDBs](DevHome#create-a-posestack-from-a-pdb-file), [from RosettaFold](DevHome#create-a-posestack-from-rf2-coordinates), or [from OpenFold](DevHome#create-a-posestack-from-openfold-coordinates).
+`PoseStack` is optimized for compactness for efficient processing on the GPU. A `PoseStack` is generated from a [Canonical Form](CanonicalForm) via the function `tmol.pose_stack_from_canonical_form`. Most often users will instead use convenience functions for [loading in from PDBs](DevHome#create-a-posestack-from-a-pdb-file), [from RosettaFold](DevHome#create-a-posestack-from-rf2-coordinates), or [from OpenFold](DevHome#create-a-posestack-from-openfold-coordinates).
 
 Each pose in a PoseStack is composed of some number of [Blocks](Block) - substructures that are instances of pre-defined types defined in the database.
 
