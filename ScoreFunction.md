@@ -6,4 +6,4 @@ Two varieties of ScoreFunction are provided: whole-pose and block-pair scoring. 
 
 ##### Derivatives
 
-ScoreFunctions are differentiable - TODO
+Torch uses a system called `autograd` to automatically collect gradients. The ScoreFunction uses this to collect gradients across all the constituent sub-terms, giving you a complete gradient for the whole function. 
