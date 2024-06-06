@@ -1,6 +1,9 @@
 An `EnergyTerm` is a class that evaluates one or more energy functions on a [PoseStack](PoseStack). 
 
-Multiple EnergyTerms can be combined within a [ScoreFunction](ScoreFunction), which allows for a complete evaluation of the energy of a PoseStack. 
+Multiple EnergyTerms can be combined within a [ScoreFunction](ScoreFunction), which allows for a complete evaluation of the energy of a 
+PoseStack. 
+
+EnergyTerms are evaluated in a [block](Block)-centric manner. Each EnergyTerm breaks down the work on a per-block or per-block-pair basis, depending on if the EnergyTerm is a 1-body or 2-body term. This per-block and per-block-pair work is all dispatched simultaneously, letting the GPU handle the scheduling of the individual block-based calculations. 
 
 ##### Torch vs C++
 
