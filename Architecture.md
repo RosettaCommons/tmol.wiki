@@ -1,13 +1,16 @@
 ## Overview
 
-The central focus of the work that `tmol` does is the [PoseStack](PoseStack) - a batch of structures. At its heart, `tmol` is a library for creating, evaluating, manipulating, and exporting PoseStacks.
+The central focus `tmol` is the [PoseStack](PoseStack) - a batch of structures. At its heart, `tmol` is a library for creating, evaluating, manipulating, and exporting PoseStacks.
+
+### Creating PoseStacks
+
+PoseStacks are created from an intermediate structure batch representation, the [CanonicalForm](CanonicalForm). The CanonicalForm allows `tmol` to have a common representation of structure data from a variety of sources, and is paired with a [PackedBlockTypes](Block#packedblocktypes) object and a [CanonicalOrdering]() object that are specific to that data source.
+
+Because `tmol` represents structures with a higher chemical granularity than most other ML packages, it has to resolve the chemical structure of the molecules coming into it from other sources. Even the process of reading in a PDB file requires this chemical type resolution.
+ 
+The chemical type resolution step for creating a PoseStack requires 3 objects:
 
 
-
-The basic concepts of TMol's architecture are:
-* The [PoseStack](PoseStack) - This is a collection of Poses (structures) that are the focus of the work that `tmol` will be performing. 
-* The [ScoreFunction](ScoreFunction) - A function that will evaluate a PoseStack with one or more ScoreTerms.
-* The [Minimizer](Minimizer) - A gradient-descent algorithm that modifies degrees-of-freedom of a PoseStack to minimize the value of a ScoreFunction.
 
 ## Database
 
@@ -25,3 +28,12 @@ When C++/CUDA is used, both a CPU and a CUDA version are compiled. This compilat
 
 >[!WARNING]
 >There is currently a bug in the CUDA compilation where the JIT compiling may fail to recognize updates to the code. If you notice a difference between the behavior of your C++ and CUDA implementations, you may need to delete the local cached object files to force a recompile. 
+
+
+
+
+
+
+#### TODO
+* The [ScoreFunction](ScoreFunction) - A function that will evaluate a PoseStack with one or more ScoreTerms.
+* The [Minimizer](Minimizer) - A gradient-descent algorithm that modifies degrees-of-freedom of a PoseStack to minimize the value of a ScoreFunction.
