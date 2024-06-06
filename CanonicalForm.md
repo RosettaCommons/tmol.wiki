@@ -2,7 +2,7 @@ The CanonicalForm is a data format for representing sets of molecular structures
 
 Because `tmol` represents structures with a higher chemical granularity than most other ML packages, it has to resolve the chemical structure of the molecules coming in to it from other sources. Even the process of reading in a PDB file requires this chemical type resolution.
 
-The chemical type resolution required to create a PoseStack requires 3 objects:
+The chemical type resolution step for creating a PoseStack requires 3 objects:
 
 1. A `CanonicalOrdering` object - This represents an mapping of residues to integers and also a mapping for each residue of the atom names to unique integers. 
 2. A [`PackedBlockTypes`](PoseStack#PackedblockTypes) object - This is an object containing information about the block (residue) types for a PoseStack. 
