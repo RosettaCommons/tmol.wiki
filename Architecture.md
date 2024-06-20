@@ -80,7 +80,7 @@ On the ScoreFunction level, the render function works differently. Rendering a S
 The rendered ScoreFunction can be called with the PoseStack's coords tensor to compute the actual weighted-sum evaluation of the EnergyTerms on the conformation of those coordinates.
 
 >[!NOTE]
->TODO: Does this mean that the result of calling the rendered ScoreFunction can be composed with autograd like a regular torch operation?
+>TODO: Does this mean that the return value from calling the rendered ScoreFunction can be composed like other torch operations or the EnergyTerm modules?
 
 The rendered ScoreFunction can be re-used as long as the only the coordinate positions change (such as during minimization) (TODO: is this strictly true? is there anything else that can change without having to re-render?). Changes to the chemical block types of individual blocks, lengths, weights, etc. will all require re-rendering the ScoreFunction.
 
