@@ -4,7 +4,7 @@ The central focus of `tmol` is the [PoseStack](PoseStack) - a batch of structure
 
 ### Creating PoseStacks
 
-Under the hood, all PoseStack creation is done through a common function. Other PoseStack creation functions such as [loading from a pdb](), or importing from [RosettaFold2]() or [OpenFold](), work by first converting the source data into a common representation - the [CanonicalForm](CanonicalForm). 
+Under the hood, all PoseStack creation is done through a common function. Other PoseStack creation functions such as [loading from a pdb](DevHome#create-a-posestack-from-a-pdb-file), or importing from [RosettaFold2](DevHome#create-a-posestack-from-rf2-coordinates) or [OpenFold](DevHome#create-a-posestack-from-an-openfold-dictionary), work by first converting the source data into a common representation - the [CanonicalForm](CanonicalForm). 
 
 ##### CanonicalForm
 
