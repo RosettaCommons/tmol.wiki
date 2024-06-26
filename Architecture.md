@@ -65,7 +65,7 @@ In order for `torch` to actually use our EnergyTerms, we have to create a `torch
 
 The ScoringModule itself defines a forward function that does the actual computation on the atom coordinates. This computation can either be pure `torch` Python code (for an example in code, look at the 'RefEnergyTerm'), or can be written in C++/CUDA ('CartBondedEnergyTerm', 'HBondEnergyTerm', etc). 
 
-###### For the ScoreFucntion:
+###### For the ScoreFunction:
 
 On the ScoreFunction level, the render function works differently. Rendering a ScoreFunction does not produce an actual `torch` module like the EnergyTerm's render. Instead, it is in this function that the component EnergyTerm precomputation, packing, and rendering functions are called. The returned value will be a callable configured for the specified PoseStack and Weights.
 
