@@ -47,7 +47,7 @@ ScoreFunction evaluation is separated into several steps:
 
 Before scoring a PoseStack, there is some precompuation that must happen that ensures EnergyTerms have the data they need for every block type in the PoseStack. 
 
-The ScoreFunction will have each EnergyTerm iterate over the complete list of [RefinedResidueTypes]() used by any pose in the PoseStack to let them do any preprocessing of block-type specific data that they may need. 
+The ScoreFunction will have each EnergyTerm iterate over the complete list of [RefinedResidueTypes](Block#refinedresiduetype) used by any pose in the PoseStack to let them do any preprocessing of block-type specific data that they may need. 
 
 This step mostly involves pulling values from the database for the EnergyTerm in question and caching it in the RefinedResidueType.
 
