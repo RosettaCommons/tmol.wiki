@@ -91,9 +91,11 @@ The rendered ScoreFunction can be re-used as long as the only the coordinate pos
 
 TODO: this whole section could use a lot of work
 
+`tmol` includes some basic functionality for manipulating and optimizing the structures in a PoseStack.
+
 ##### Minimization
 
-The `tmol` minimizer uses the derivatives calculated in the EnergyTerms to perform a gradient-decent optimization of the PoseStack's coordinates. 
+The `tmol` [minimizer](Minimizer) uses the derivatives calculated in a ScoreFunction to perform a gradient-decent optimization of the PoseStack's coordinates. 
 
 Currently the minimization happens in Cartesian-space, though it should also support kinematic-based minimization in the near future. 
 
