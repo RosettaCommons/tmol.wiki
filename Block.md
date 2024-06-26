@@ -3,7 +3,7 @@
 Block types comprise a set of atoms, the properties of those atoms, the chemical bonds between those atoms, and the inter-block chemical bonds that will join blocks together. The molecular system records the block type for each block, the coordinates of each atom, and how each 
 block is connected (or not connected) to other blocks.
 
-## RefinedResidueType
+### RefinedResidueType
 
 ### PackedBlockTypes
 
