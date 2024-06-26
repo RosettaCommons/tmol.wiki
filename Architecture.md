@@ -95,7 +95,7 @@ TODO: this whole section could use a lot of work
 
 ##### Minimization
 
-The `tmol` [minimizer](Minimizer) uses the derivatives calculated in a ScoreFunction to perform a gradient-decent optimization of the PoseStack's coordinates. 
+The `tmol` [Minimizer](Minimizer) uses the derivatives calculated in a ScoreFunction to perform a gradient-decent optimization of the PoseStack's coordinates. 
 
 Currently the minimization happens in Cartesian-space, though it should also support kinematic-based minimization in the near future. 
 
