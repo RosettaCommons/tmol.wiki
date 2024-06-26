@@ -34,7 +34,7 @@ Variants of these two objects for each data source are stored in the database, a
 
 ### Scoring PoseStacks
 
-`tmol` can evaluate the energy of a PoseStack using a [ScoreFunction]() that is composed of one or more [EnergyTerms](). The ScoreFunction will return a weighted sum of these EnergyTerms, using a user-defined set of weights. 
+`tmol` can evaluate the energy of a PoseStack using a [ScoreFunction](ScoreFunction) that is composed of one or more [EnergyTerms](EnergyTerm). The ScoreFunction will return a weighted sum of these EnergyTerms, using a user-defined set of weights. 
 
 ScoreFunction evaluation is separated into several steps:
 
