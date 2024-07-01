@@ -14,7 +14,7 @@ The CanonicalForm is a structure batch format that lets us represent data in `tm
 
 ##### Converting to CanonicalForm
 
-The process of converting input data into a CanonicalForm varies by the input source. 
+The process of converting input data into a CanonicalForm varies by the input source.
 
 >[!NOTE]
 >TODO: do we want to say anything about this? Maybe just delete this section? 
@@ -34,7 +34,7 @@ Variants of these two objects for each data source are stored in the database, a
 
 ### Scoring PoseStacks
 
-`tmol` can evaluate the energy of a PoseStack using a [ScoreFunction](ScoreFunction) that is composed of one or more [EnergyTerms](EnergyTerm). The ScoreFunction will return a weighted sum of these EnergyTerms, using a user-defined set of weights. 
+`tmol` can evaluate the energy of a PoseStack using a [ScoreFunction](ScoreFunction) that is composed of one or more [EnergyTerms](EnergyTerm). The ScoreFunction will return a weighted sum of these EnergyTerms either on a whole-pose or block-pair basis. 
 
 ScoreFunction evaluation is separated into several steps:
 
@@ -77,19 +77,28 @@ On the ScoreFunction level, the render function works differently. Rendering a S
 
 ##### Calling the rendered ScoreFunction
 
-The rendered ScoreFunction can be called with the PoseStack's coords tensor to compute the actual weighted-sum evaluation of the EnergyTerms on the conformation of those coordinates.
+The rendered ScoreFunction behaves like any other function operating on torch tensors. It takes as inputs the coordinates of a PoseStack, and outputs the energy of that PoseStack (or optionally a tensor of block-pair energies). In both cases, gradients are defined with respect to the input coordinates, so the rendered scorefunction can be used as part of a loss function in neural network training.  The rendered scorefunction may be reused as long as only coordinates change.  Any changes to the amino acid sequence or the individual score terms used will require re-rendering the ScoreFunction. 
 
->[!NOTE]
->TODO: Does this mean that the return value from calling the rendered ScoreFunction can be composed like other torch operations or the EnergyTerm modules?
+##### Whole-Pose vs Block-Pair scoring
 
-The rendered ScoreFunction can be re-used as long as the only the coordinate positions change (such as during minimization) (TODO: is this strictly true? is there anything else that can change without having to re-render?). Changes to the chemical block types of individual blocks, lengths, weights, etc. will all require re-rendering the ScoreFunction.
+ScoreFunctions and EnergyTerms can operate in two different modes.
 
->[!NOTE]
->TODO: need to mention the difference between pair-wise and whole-pose scoring.
+**Whole-pose mode** aggregates all energies from all blocks into a single value. 
+
+**Block-pair mode** instead returns a N-block by N-block tensor that attributes each computed energy to the pair of blocks involved in the computation, with one-block calculations being on the diagonal.
+
+Block-pair mode returns more detailed information, but this comes at some performance cost.
+
+In whole-pose mode, derivatives are typically computed in the forward pass and then cached for the backward pass to use later. In block-pair mode, the backward pass is computed separately in order to avoid having to cache N-by-N tensors for every EnergyTerm. The result is that block-pair scoring takes longer on the backward pass compared to whole-pose mode.
+
+Unless you specifically need energies at the block-pair level, it is recommended to use whole-pose scoring.
 
 ### Manipulating PoseStacks
 
 TODO: this whole section could use a lot of work
+1) setting xyzs
+2) setting torsion angles
+3) minimizing in either space using the included torch module.  For minimizing poses, we recommend L-BFGS with Armijo line search; although other torch minimizers work, they are very slow at minimizing energies of pose stacks.
 
 `tmol` includes some basic functionality for manipulating and optimizing the structures in a PoseStack.
 
@@ -99,7 +108,7 @@ The `tmol` [Minimizer](Minimizer) uses the derivatives calculated in a ScoreFunc
 
 Currently the minimization happens in Cartesian-space, though it should also support kinematic-based minimization in the near future. 
 
-TODO: (accuracy, incomplete) The minimizer uses the L-BFGS algorithm with Armijo line search, with scaling and parameters taken from Rosetta. Other functions can theoretically be used, including `torch`'s built in minimization algorithms. A replication of the Rosetta minimization was included because XXX, YYY, and ZZZ.
+The included minimizer uses the L-BFGS algorithm with Armijo line search, with scaling and parameters taken from Rosetta. Other functions can theoretically be used, including `torch`'s built in minimization algorithms, but they are comparatively very slow at minimizing energies of PoseStacks.
 
 ##### TODO: Other manipulations? phi/psi setting?
 
@@ -112,7 +121,7 @@ Exporting PoseStacks is just the inverse of PoseStack creation. Like creation, g
 
 ## Python, C++, and CUDA
 
-`tmol` is primarily written in Python, with C++/CUDA being used to write optimized low level code for specific operations (most [EnergyTerms](EnergyTerm), for example). C++ functions are exported to Python by `pybind`.
+`tmol` is primarily written in Python, with C++/CUDA being used to write optimized low level code for specific operations (most [EnergyTerms](EnergyTerm), for example). C++ functions are exported to Python using the `torch` C++ interface. 
 
 When C++/CUDA is used, both a CPU and a CUDA version are compiled. This compilation is done Just-In-Time (JIT) by `Ninja` when used. `tmol` makes use of a 'diamond' structure to share the implementation code between C++/CUDA. Note that this means implementation code may only use functions that are available both in C++17 and CUDA (critically, things like `std::cout` are missing). 
 
