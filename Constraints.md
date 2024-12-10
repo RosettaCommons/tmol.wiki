@@ -44,7 +44,7 @@ This code sets up a single harmonic distance constraint between the C of residue
 ```
 
 >[!WARNING]
->The constraint set is specific to the pose_stack that it was created for. Constraint sets may be copied to pose_stacks with identical chemical makeup, but you should call `get_constraint_set` on that new pose_stack after the copy.
+>The constraint set is specific to the pose_stack that it was created for. Constraint sets may be copied to pose_stacks with identical chemical makeup, but you should call `get_constraint_set` on that new pose_stack after the copy, and use that reference.
 
 ## Constraint Functions
 
