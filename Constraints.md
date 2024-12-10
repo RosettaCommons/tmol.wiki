@@ -36,12 +36,19 @@ As an example, here is the code for an atom-pair distance constraint:
     # ... and the parameters for each constraint (in this case, just 1 distance value per constraint)
     cnstr_params = torch.full((1, 1), 0, dtype=torch.float32, device=torch_device)
 
-    res1_type = pose_stack.block_type(0, 0)
-    res2_type = pose_stack.block_type(0, 1)
+    # now we fill those tensors for each constraint:
+
+    # grab the block type for each residue that we want the atoms from
+    res1_type = pose_stack.block_type(0, 3)
+    res2_type = pose_stack.block_type(0, 4)
+    # get the [pose, residue, atom] indices for each atom in our constraint
     cnstr_atoms[0, 0] = torch.tensor([0, 3, res1_type.atom_to_idx["C"]])
     cnstr_atoms[0, 1] = torch.tensor([0, 4, res2_type.atom_to_idx["N"]])
+
+    # now fill the distance parameter for this constraint
     cnstr_params[0, 0] = 1.47
 
+    # add the constraints to the constraint set
     constraints.add_constraints(
         ConstraintEnergyTerm.harmonic, cnstr_atoms, cnstr_params
     )
