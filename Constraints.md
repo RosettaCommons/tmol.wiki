@@ -3,7 +3,7 @@ Constraints in `tmol` allow you to define custom score functions in Python, alon
 ## Usage 
 
 Using constraints requires:
-1. A constraint function. There are several common functions built-in that you may use: harmonic, bounded, and circularharmonic.
+1. A constraint function. There are several common functions built-in that you may use: harmonic, bounded, and circularharmonic. [You may also define your own functions](#Constraint_Functions).
 2. A integer Tensor with the indices of each atom in the constraint. The shape of this will be [n_constraints, n_atoms, 3], where the 3 values in the last dimension represent the [pose_index, residue_index, atom_index] for the atom in question. 
 3. A float Tensor containing the parameters for the function for each constraint. The shape of this will be [n_constraints, n_parameters_per_constraint].
 
