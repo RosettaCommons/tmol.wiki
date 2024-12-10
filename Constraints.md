@@ -14,7 +14,7 @@ Example:
 This code sets up a single harmonic distance constraint between the C of residue 3 of pose 0, and the N of residue 4 of pose 0.
 
 ```
-    # get the constraint set for the post (this will create one if it does not exist)
+    # get the constraint set for the pose_stack (this will create one if it does not exist)
     constraints = pose_stack.get_constraint_set()
 
     # create tensors to hold the atom indices of each constraint
