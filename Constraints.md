@@ -1,6 +1,33 @@
 Constraints in `tmol` allow you to define custom score functions in Python, alongside sets of atoms that the this score function will be evaluated on.
 
+## Usage 
 
+```
+    # get the constraint set for the post (this will create one if it does not exist)
+    constraints = pose_stack.get_constraint_set()
+
+    # create tensors to hold the atom indices of each constraint
+    cnstr_atoms = torch.full((1, 2, 3), 0, dtype=torch.int32, device=torch_device)
+    # ... and the parameters for each constraint (in this case, just 1 distance value per constraint)
+    cnstr_params = torch.full((1, 1), 0, dtype=torch.float32, device=torch_device)
+
+    # now we fill those tensors for each constraint:
+
+    # grab the block type for each residue that we want the atoms from
+    res1_type = pose_stack.block_type(0, 3)
+    res2_type = pose_stack.block_type(0, 4)
+    # get the [pose, residue, atom] indices for each atom in our constraint
+    cnstr_atoms[0, 0] = torch.tensor([0, 3, res1_type.atom_to_idx["C"]])
+    cnstr_atoms[0, 1] = torch.tensor([0, 4, res2_type.atom_to_idx["N"]])
+
+    # now fill the distance parameter for this constraint
+    cnstr_params[0, 0] = 1.47
+
+    # add the constraints to the constraint set, using the built-in harmonic function
+    constraints.add_constraints(
+        ConstraintEnergyTerm.harmonic, cnstr_atoms, cnstr_params
+    )
+```
 
 ## Constraint Functions
 
@@ -25,31 +52,3 @@ As an example, here is the code for an atom-pair distance constraint:
         return (dist - params[:, 0]) ** 2
 ```
 
-## Usage 
-
-```
-    # get the constraint set for the post (this will create one if it does not exist)
-    constraints = pose_stack.get_constraint_set()
-
-    # create tensors to hold the atom indices of each constraint
-    cnstr_atoms = torch.full((1, 2, 3), 0, dtype=torch.int32, device=torch_device)
-    # ... and the parameters for each constraint (in this case, just 1 distance value per constraint)
-    cnstr_params = torch.full((1, 1), 0, dtype=torch.float32, device=torch_device)
-
-    # now we fill those tensors for each constraint:
-
-    # grab the block type for each residue that we want the atoms from
-    res1_type = pose_stack.block_type(0, 3)
-    res2_type = pose_stack.block_type(0, 4)
-    # get the [pose, residue, atom] indices for each atom in our constraint
-    cnstr_atoms[0, 0] = torch.tensor([0, 3, res1_type.atom_to_idx["C"]])
-    cnstr_atoms[0, 1] = torch.tensor([0, 4, res2_type.atom_to_idx["N"]])
-
-    # now fill the distance parameter for this constraint
-    cnstr_params[0, 0] = 1.47
-
-    # add the constraints to the constraint set
-    constraints.add_constraints(
-        ConstraintEnergyTerm.harmonic, cnstr_atoms, cnstr_params
-    )
-```
