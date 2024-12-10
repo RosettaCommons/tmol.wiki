@@ -21,7 +21,7 @@ This code sets up a single harmonic distance constraint between the C of residue
     # we are creating [1] constraint that is a function of [2] atoms.
     cnstr_atoms = torch.full((1, 2, 3), 0, dtype=torch.int32, device=torch_device)
     # ... and the parameters for each constraint
-    # in this case, just 1 distance value per constraint
+    # in this case, just [1] constraint with [1] parameter (distance)
     cnstr_params = torch.full((1, 1), 0, dtype=torch.float32, device=torch_device)
 
     # now we fill those tensors for each constraint:
